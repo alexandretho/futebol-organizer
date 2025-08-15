@@ -1,0 +1,117 @@
+📌 Team Balancer — Gerenciador de Partidas com Ranking, Presença e Placar ao Vivo
+📖 Sobre o projeto
+
+O Team Balancer é uma aplicação web feita para organizar partidas, equilibrar times e manter um histórico de desempenho.
+Inclui ranking de jogadores, lista de presença, sorteio de times equilibrado, placar ao vivo com controle de gols e salvamento automático no histórico.
+
+Ideal para peladas, campeonatos amadores ou qualquer modalidade onde seja necessário equilibrar os times e registrar resultados.
+
+🚀 Funcionalidades
+🔹 Gestão de Jogadores
+
+Cadastro de jogadores com nome e nota de desempenho (rating).
+
+Edição e exclusão de jogadores.
+
+Notas dinâmicas: após cada jogo, é possível avaliar colegas para atualizar o rating.
+
+Ranking geral baseado nas vitórias e notas médias.
+
+🔹 Lista de Presença
+
+Marcar quem vai jogar no dia.
+
+Sorteio e escalação apenas com os presentes.
+
+Controla quando o número de jogadores excede o máximo, gerando reservas com rotação equilibrada.
+
+🔹 Sorteio de Times
+
+Algoritmo inteligente para equilibrar nota média e quantidade de jogadores.
+
+Suporta:
+
+Sorteio Simples
+
+Sorteio com Reservas + Rotação (ideal para quando tem mais que 10 jogadores).
+
+Registro de vitória do time 1 ou time 2 direto após o jogo.
+
+Histórico com data, placar, times e jogadores.
+
+---
+🛠️ Tecnologias utilizadas
+Backend
+
+Node.js + Express
+
+SQLite3 (banco de dados leve e persistente)
+
+API REST para comunicação com o frontend
+
+Algoritmos de balanceamento customizados
+
+Frontend
+
+HTML5 + CSS3 + JavaScript puro
+
+UI responsiva minimalista
+
+Consumo da API via fetch
+
+---
+Infraestrutura
+
+Docker e Docker Compose para fácil execução
+
+Volumes persistentes para manter banco de dados (/data/app.db) mesmo após reiniciar o container
+
+team-balancer/
+│── server.js            # Backend e lógica da API
+│── public/
+│   ├── index.html        # UI principal
+│   ├── style.css         # Estilos
+│   └── script.js         # Lógica frontend
+│── data/
+│   └── app.db            # Banco de dados SQLite (persistente)
+│── Dockerfile
+│── docker-compose.yml
+└── README.md
+
+---
+📊 Fluxo de uso recomendado
+
+Cadastrar jogadores (nome e nota inicial).
+
+Marcar presença dos que vão jogar.
+
+Sortear times (simples ou com reservas).
+
+Finalizar & Salvar para atualizar ranking.
+
+Avaliar jogadores para ajustar notas.
+
+---
+💾 Persistência dos dados
+
+Os dados ficam salvos no volume Docker definido no docker-compose.yml:
+
+ volumes:
+  - ./data:/data
+
+
+Mesmo reiniciando ou atualizando o container, o banco app.db é mantido. 
+
+📅 Histórico & Ranking
+
+Cada jogo finalizado gera um registro com:
+
+Data e hora
+
+Times formados
+
+Placar final
+
+Resultado (vitória T1 ou T2)
+
+Ranking mostra vitórias, derrotas, saldo de gols e nota média.

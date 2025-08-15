@@ -1,0 +1,15 @@
+services:
+  app:
+    build: ./backend
+    container_name: team-balancer
+    ports:
+      - "8080:8080"
+    volumes:
+      - app-data:/data
+    environment:
+      - NODE_ENV=production
+      - PORT=8080
+    restart: unless-stopped
+
+volumes:
+  app-data:
